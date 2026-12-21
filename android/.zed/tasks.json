@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Fluid Music · Ouvrir la source AndroidX",
+    "command": "python3 .zed/androidx_source.py",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "hide": "on_success"
+  },
+  {
+    "label": "Fluid Music · Compiler l’APK debug",
+    "command": "./gradlew --max-workers=2 :app:assembleDebug",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Fluid Music · Installer et lancer sur le téléphone",
+    "command": "./gradlew --max-workers=2 :app:installDebug && adb shell am start -W -n app.fluidmusic.player.debug/app.fluidmusic.player.MainActivity",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Fluid Music · Tests unitaires",
+    "command": "./gradlew --max-workers=2 testDebugUnitTest",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Fluid Music · Analyse Android Lint",
+    "command": "./gradlew --max-workers=2 lintDebug",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Fluid Music · Valider le projet Android",
+    "command": "./gradlew --max-workers=2 :app:assembleDebug :app:assembleDebugAndroidTest testDebugUnitTest lintDebug",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Fluid Music · Tester le démarrage sur appareil",
+    "command": "./gradlew --max-workers=2 :app:connectedDebugAndroidTest",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]

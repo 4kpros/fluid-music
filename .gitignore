@@ -1,0 +1,19 @@
+.idea/
+.gradle/
+.kotlin/
+**/build/
+*.[aA][pP][kK]
+*.[aA][aA][bB]
+*.apks
+local.properties
+*.iml
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+!.env.example
+__pycache__/
+# Zed settings contain machine-specific JDK paths.
+/android/.zed/settings.json
+/desktop/target/
