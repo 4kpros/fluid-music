@@ -15,5 +15,3 @@
 - A standalone app installed in a car would warrant an `:automotive` target for Android Automotive OS, with access to its own files.
 - The catalog can move to `:core:library` when a second target needs to reuse it.
 - Sync, cross-device playback handoff, and local-network remote control are planned for V2.
-
-[Technical decisions in Notion](https://app.notion.com/p/43b07420b48a812aadadecf05326fab6)

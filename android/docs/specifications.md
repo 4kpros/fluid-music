@@ -1,6 +1,6 @@
 # Android specifications
 
-This document summarizes the scope agreed in Notion. See the references for detailed decisions and task order.
+This document summarizes the agreed scope for Fluid Music on Android.
 
 ## Android MVP
 
@@ -30,11 +30,3 @@ Evaluate MP3, AAC in M4A, FLAC, PCM WAV, Ogg Vorbis, and Opus on the selected de
 ## After the MVP
 
 Android V1 includes Android Auto, widgets, playlists, local listening statistics, local lyrics, the glass theme, and additional audio features. Optional integrations such as Chromecast depend on roadmap decisions. Crossfade comes after the MVP. Sync, cross-device playback handoff, and remote control between devices are planned for V2.
-
-## References
-
-- [Functional specifications](https://app.notion.com/p/43b07420b48a81db8c0dd731c0eb4471)
-- [Audio specifications](https://app.notion.com/p/43b07420b48a81738483d4c7219cc732)
-- [Design system](https://app.notion.com/p/43b07420b48a81f385fac2c4343282cf)
-- [Roadmap](https://app.notion.com/p/43b07420b48a819296a8c50e69d3ab2f)
-- [Task board](https://app.notion.com/p/43307420b48a81fa839eedb9b411e04e)
