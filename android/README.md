@@ -12,6 +12,8 @@ Set up the SDK in Android Studio or set `sdk.dir` in `local.properties`. The fir
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
+GitHub Actions runs the same Gradle checks on pull requests that change the Android project. See the [Android CI workflow](../.github/workflows/android-ci.yml). Device testing is a separate step. Keep the SDK packages in the workflow in sync when updating the project's compile SDK.
+
 ## Device testing
 
 Run the following commands with one authorized device listed by `adb devices`. Verify on both an API 26 emulator and a physical phone.
@@ -24,6 +26,14 @@ adb shell am start -W -n app.fluidmusic.player.debug/app.fluidmusic.player.MainA
 ```
 
 The debug build uses `app.fluidmusic.player.debug`. The release build uses `app.fluidmusic.player`. Both can be installed on the same device and store their data separately.
+
+## App versioning
+
+Set the Android version in [the Gradle version catalog](gradle/libs.versions.toml). `appVersionName` is the user-facing version. Debug builds append `-debug`, so a release version of `0.1.0` gives `0.1.0-debug` locally.
+
+`appVersionCode` is the internal Android version. Increase it before each new upload to Google Play, including uploads to test tracks. The next code must exceed any code already used for the release application ID. Local debug builds can reuse the current code.
+
+Use `:app:assembleDebug` for a local APK. Release signing and store submission will be configured when the first distribution build is needed.
 
 ## Android documentation
 

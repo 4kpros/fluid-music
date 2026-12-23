@@ -1,5 +1,7 @@
 [versions]
 agp = "9.5.3"
+appVersionName = "0.1.0"
+appVersionCode = "1"
 compileSdk = "37"
 minSdk = "26"
 coreKtx = "1.10.1"
