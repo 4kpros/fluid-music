@@ -27,6 +27,8 @@ adb shell am start -W -n app.fluidmusic.player.debug/app.fluidmusic.player.MainA
 
 The debug build uses `app.fluidmusic.player.debug`. The release build uses `app.fluidmusic.player`. Both can be installed on the same device and store their data separately.
 
+When recording a device test, include the device or emulator model, Android API level, and app version. Confirm that the launch command succeeds and the screen displays **Fluid Music**.
+
 ## App versioning
 
 Set the Android version in [the Gradle version catalog](gradle/libs.versions.toml). `appVersionName` is the user-facing version. Debug builds append `-debug`, so a release version of `0.1.0` gives `0.1.0-debug` locally.
