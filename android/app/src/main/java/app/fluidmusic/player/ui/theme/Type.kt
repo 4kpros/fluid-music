@@ -3,32 +3,38 @@ package app.fluidmusic.player.ui.theme
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.isSpecified
 
-// Set of Material typography styles to start with
-val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
+internal val DefaultTypography = Typography()
+
+internal fun typographyFor(
+    fontFamily: FontFamily,
+    textScale: Float = 1f,
+    base: Typography = DefaultTypography,
+): Typography {
+    require(textScale.isFinite() && textScale > 0f) { "Text scale must be finite and positive." }
+
+    fun TextStyle.customize() = copy(
+        fontFamily = fontFamily,
+        fontSize = if (fontSize.isSpecified && fontSize.isSp) fontSize * textScale else fontSize,
+        lineHeight = if (lineHeight.isSpecified && lineHeight.isSp) lineHeight * textScale else lineHeight,
     )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
+
+    return base.copy(
+        displayLarge = base.displayLarge.customize(),
+        displayMedium = base.displayMedium.customize(),
+        displaySmall = base.displaySmall.customize(),
+        headlineLarge = base.headlineLarge.customize(),
+        headlineMedium = base.headlineMedium.customize(),
+        headlineSmall = base.headlineSmall.customize(),
+        titleLarge = base.titleLarge.customize(),
+        titleMedium = base.titleMedium.customize(),
+        titleSmall = base.titleSmall.customize(),
+        bodyLarge = base.bodyLarge.customize(),
+        bodyMedium = base.bodyMedium.customize(),
+        bodySmall = base.bodySmall.customize(),
+        labelLarge = base.labelLarge.customize(),
+        labelMedium = base.labelMedium.customize(),
+        labelSmall = base.labelSmall.customize(),
     )
-    */
-)
+}

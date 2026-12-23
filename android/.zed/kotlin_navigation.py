@@ -10,6 +10,8 @@ import threading
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
+from kotlin_colors import KotlinColors, POSITION_ENCODINGS
+
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(os.getenv("GRADLE_USER_HOME", Path.home() / ".gradle")) / "caches/modules-2/files-2.1"
 NAVIGATION = {"textDocument/" + method for method in
@@ -133,14 +135,36 @@ def send(stream, body):
 
 def bridge(server):
     pending = set()
+    colors = KotlinColors()
+    initialize_id = None
+    provide_colors = False
+    output_lock = threading.Lock()
+
+    def send_client(body):
+        with output_lock:
+            send(sys.stdout.buffer, body)
 
     def forward():
+        nonlocal initialize_id
         try:
             for body in frames(os.fdopen(os.dup(0), "rb")):
-                if b'"textDocument/' in body:
+                if b'"initialize"' in body or b'"textDocument/' in body:
                     message = json.loads(body)
-                    if message.get("method") in NAVIGATION:
+                    method = message.get("method")
+                    if method == "initialize":
+                        initialize_id = message["id"]
+                    if method in NAVIGATION:
                         pending.add(message["id"])
+                    if provide_colors:
+                        try:
+                            result = colors.handle(message)
+                        except (KeyError, IndexError, UnicodeError, ValueError) as exc:
+                            print(f"Kotlin color preview: {exc}", file=sys.stderr)
+                            result = None
+                        if result is not None and "id" in message:
+                            reply = {"jsonrpc": "2.0", "id": message["id"], "result": result}
+                            send_client(json.dumps(reply).encode())
+                            continue
                 send(server.stdin, body)
         except BrokenPipeError:
             pass
@@ -149,16 +173,26 @@ def bridge(server):
 
     threading.Thread(target=forward, daemon=True).start()
     for body in frames(server.stdout):
-        if pending:
+        if pending or initialize_id is not None:
             message = json.loads(body)
-            if "method" not in message and message.get("id") in pending:
+            if "method" not in message and message.get("id") == initialize_id and initialize_id is not None:
+                initialize_id = None
+                capabilities = (message.get("result") or {}).get("capabilities")
+                if isinstance(capabilities, dict) and not capabilities.get("colorProvider"):
+                    encoding = capabilities.get("positionEncoding", "utf-16")
+                    if encoding in POSITION_ENCODINGS:
+                        colors.encoding = encoding
+                        provide_colors = True
+                        capabilities["colorProvider"] = True
+                        body = json.dumps(message).encode()
+            elif "method" not in message and message.get("id") in pending:
                 pending.remove(message["id"])
                 try:
                     redirect(message.get("result"))
                     body = json.dumps(message, ensure_ascii=False).encode()
                 except Exception as exc:
                     print(f"AndroidX navigation: {exc}", file=sys.stderr)
-        send(sys.stdout.buffer, body)
+        send_client(body)
     return server.wait()
 
 
