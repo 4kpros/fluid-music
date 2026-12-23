@@ -10,7 +10,7 @@ Set up the SDK in Android Studio or set `sdk.dir` in `local.properties`. The fir
 ./gradlew --max-workers=2 :app:assembleDebug :app:assembleDebugAndroidTest testDebugUnitTest lintDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Generated APKs and Android App Bundles are ignored by Git.
 
 GitHub Actions runs the same Gradle checks on pull requests that change the Android project. See the [Android CI workflow](../.github/workflows/android-ci.yml). Device testing is a separate step. Keep the SDK packages in the workflow in sync when updating the project's compile SDK.
 
